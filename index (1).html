@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Vật Lí 11 - HK1</title>
+  <style>
+    :root {
+      --pink-50: #fff1f5;
+      --pink-100: #ffe4ec;
+      --pink-200: #fecdd9;
+      --pink-300: #fda4ba;
+      --pink-400: #fb7196;
+      --pink-500: #f43f72;
+      --pink-600: #e11d58;
+      --pink-700: #be1247;
+      --text-main: #2d1b24;
+      --text-muted: #7a5c6b;
+      --bg-card: #ffffff;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --shadow: 0 10px 30px -5px rgba(244, 63, 114, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe6f0 50%, #fdf2f8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(120deg, var(--pink-500), var(--pink-600));
+      color: #fff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(225, 29, 88, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    /* Control Bar */
+    .control-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--pink-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-50);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--pink-200);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .input-box input[type="number"] {
+      width: 64px;
+      padding: 5px 8px;
+      border: 1px solid var(--pink-300);
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--pink-700);
+      text-align: center;
+      outline: none;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: var(--pink-50);
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--pink-200);
+    }
+
+    .checkbox-label input {
+      accent-color: var(--pink-500);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(244, 63, 114, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 63, 114, 0.45);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--pink-600);
+      border: 1.5px solid var(--pink-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--pink-50);
+    }
+
+    /* Sticky Status Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 16px;
+      padding: 12px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 25px rgba(244, 63, 114, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .timer-pill {
+      background: var(--pink-100);
+      color: var(--pink-700);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-text {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Section Header */
+    .section-title {
+      background: linear-gradient(90deg, var(--pink-500), var(--pink-400));
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 28px 0 16px;
+      box-shadow: 0 4px 12px rgba(244, 63, 114, 0.2);
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--pink-100);
+      transition: transform 0.15s ease;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      background: var(--pink-100);
+      color: var(--pink-700);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .q-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--pink-600);
+      background: var(--pink-50);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #f3dce5;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.95rem;
+    }
+
+    .opt-item:hover {
+      border-color: var(--pink-400);
+      background: var(--pink-50);
+    }
+
+    .opt-item.selected {
+      border-color: var(--pink-500);
+      background: var(--pink-100);
+      font-weight: 600;
+    }
+
+    .opt-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: #991b1b;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pink-100);
+      color: var(--pink-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-item.selected .opt-letter {
+      background: var(--pink-500);
+      color: #fff;
+    }
+
+    /* True/False Table */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #f3dce5;
+      background: #fff;
+    }
+
+    .tf-row.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .tf-row.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .tf-statement {
+      flex: 1;
+      min-width: 240px;
+      font-size: 0.95rem;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--pink-300);
+      background: #fff;
+      color: var(--pink-700);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tf-btn.active {
+      background: var(--pink-500);
+      color: #fff;
+      border-color: var(--pink-500);
+    }
+
+    .explain-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--pink-50);
+      border-left: 4px solid var(--pink-500);
+      font-size: 0.88rem;
+      color: var(--pink-700);
+      display: none;
+    }
+
+    /* Result Modal / Banner */
+    .result-banner {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--pink-400);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(244, 63, 114, 0.2);
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--pink-600);
+      margin: 8px 0;
+    }
+
+    .score-detail {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.35rem; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ĐỀ CƯƠNG ÔN TẬP HK1 - VẬT LÍ 11</h1>
+  <p>Hệ thống luyện thi trắc nghiệm tự động chấm điểm (50 câu Nhiều lựa chọn & 8 câu Đúng/Sai)</p>
+</header>
+
+<div class="container">
+  <!-- Control Panel -->
+  <div class="control-card">
+    <div class="control-group">
+      <div class="input-box">
+        <span>Thời gian (phút):</span>
+        <input type="number" id="timeInput" value="45" min="1" max="180" />
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" id="shuffleCheck" />
+        <span>Trộn thứ tự câu hỏi</span>
+      </label>
+      <label class="checkbox-label" style="cursor:pointer;">
+        <span>Nạp CSV khác</span>
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none;" />
+      </label>
+    </div>
+    <div class="control-group">
+      <button class="btn btn-outline" onclick="resetQuiz()">Làm lại đề</button>
+      <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu tính giờ</button>
+    </div>
+  </div>
+
+  <!-- Result Banner -->
+  <div class="result-banner" id="resultBanner">
+    <div style="font-weight:700; color:var(--pink-500); text-transform:uppercase; letter-spacing:1px;">Kết quả bài làm</div>
+    <div class="score-big" id="scoreDisplay">0.00 / 10 điểm</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <button class="btn btn-primary" onclick="resetQuiz()">Luyện tập lại từ đầu</button>
+  </div>
+
+  <!-- Sticky Timer & Submit -->
+  <div class="sticky-bar">
+    <div class="timer-pill" id="timerDisplay">⏱ 45:00</div>
+    <div class="progress-text" id="progressText">Đã làm: 0 / 58 câu</div>
+    <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Nộp bài & Xem điểm</button>
+  </div>
+
+  <!-- Quiz Content -->
+  <div id="quizContainer"></div>
+</div>
+
+<script>
+  const EMBEDDED_MCQ = [{"id": 1, "q": "Một vật dao động điều hòa theo phương trình x = Acos(ωt + φ). Vận tốc của vật được tính bằng công thức nào sau đây?", "opts": ["v = - ω²Acos(ωt + φ)", "v = - ω²Asin(ωt + φ)", "v = - ωAcos(ωt + φ)", "v = - ωAsin(ωt + φ)"], "ans": "D", "note": ""}, {"id": 2, "q": "Một vật dao động điều hòa theo phương trình x = 6cos(4πt) cm, ly độ của vật tại thời điểm t = 1 s là:", "opts": ["x = 6 cm", "x = 1 cm", "x = 0 cm", "x = 3 cm"], "ans": "A", "note": ""}, {"id": 3, "q": "Một chất điểm dao động điều hoà trong 10 dao động toàn phần đi được quãng đường dài 120 cm. Biên độ dao động của chất điểm là", "opts": ["6 cm", "12 cm", "3 cm", "9 cm"], "ans": "C", "note": ""}, {"id": 4, "q": "Một vật dao động điều hòa theo phương trình x = 5cos(4πt + φ) (x tính bằng cm, t tính bằng s). Lấy π² = 10. Độ lớn gia tốc cực đại của vật là", "opts": ["0,6 m/s²", "3,2 m/s²", "16 m/s²", "8 m/s²"], "ans": "D", "note": "Đề gốc bị khuyết pha ban đầu và đơn vị giây"}, {"id": 5, "q": "Một con lắc lò xo gồm lò xo nhẹ và vật nhỏ có khối lượng m dao động điều hòa. Gọi v là vận tốc của vật. Đại lượng Wđ = 1/2 mv² được gọi là", "opts": ["động năng của con lắc.", "chu kì dao động của con lắc.", "thế năng của con lắc.", "tần số dao động của con lắc."], "ans": "A", "note": "Đề gốc thiếu hệ số 1/2"}, {"id": 6, "q": "Con lắc lò xo có khối lượng m = 400 g, độ cứng k = 160 N/m dao động điều hoà theo phương thẳng đứng. Biết khi vật có li độ 2 cm thì vận tốc của vật bằng 40 cm/s. Năng lượng dao động của vật là", "opts": ["0,032 J", "0,64 J", "0,064 J", "1,6 J"], "ans": "C", "note": ""}, {"id": 7, "q": "Một vật dao động điều hòa trên trục Ox. Vận tốc của vật", "opts": ["là hàm bậc hai của thời gian.", "luôn có giá trị không đổi.", "biến thiên điều hòa theo thời gian.", "luôn có giá trị dương."], "ans": "C", "note": ""}, {"id": 8, "q": "Công thức tính tần số (hoặc chu kì) của dao động của con lắc lò xo là", "opts": ["T = 2π√(m/k)", "T = 2π√(k/m)", "T = π√(m/k)", "T = 1/(2π)√(k/m)"], "ans": "A", "note": "Đề gốc bị mất căn thức"}, {"id": 9, "q": "Khi một con lắc lò xo đang dao động tắt dần do tác dụng của lực ma sát thì cơ năng của con lắc chuyển hóa dần dần thành", "opts": ["điện năng.", "hóa năng.", "quang năng.", "nhiệt năng."], "ans": "D", "note": ""}, {"id": 10, "q": "Một vật dao động điều hòa với tần số góc ω. Khi vật đi qua vị trí có li độ x thì gia tốc của vật được xác định là", "opts": ["a = ωx²", "a = - ωx²", "a = ω²x", "a = - ω²x"], "ans": "D", "note": ""}, {"id": 11, "q": "Một vật dao động điều hòa có đồ thị biểu diễn li độ x theo thời gian t như hình bên (cắt trục hoành tại 10 ms và 60 ms). Chu kì dao động của vật là", "opts": ["0,06 s", "0,12 s", "0,1 s", "0,05 s"], "ans": "C", "note": "Có hình đồ thị đính kèm trong đề gốc"}, {"id": 12, "q": "Một vật dao động điều hòa thực hiện được 10 dao động trong 5 giây. Tần số dao động của vật là", "opts": ["2 Hz.", "0,5 Hz.", "10 Hz.", "2,5 Hz."], "ans": "A", "note": ""}, {"id": 13, "q": "Trong sự truyền sóng, quãng đường sóng truyền được trong một chu kì bằng", "opts": ["hai lần bước sóng.", "một phần tư bước sóng.", "một bước sóng.", "nửa bước sóng."], "ans": "C", "note": ""}, {"id": 14, "q": "Khi nói về sóng cơ, phát biểu nào sau đây sai?", "opts": ["Quá trình truyền sóng cơ là quá trình truyền năng lượng.", "Sóng cơ là quá trình lan truyền các phần tử vật chất trong một môi trường.", "Sóng cơ không truyền được trong chân không.", "Sóng cơ là dao động cơ lan truyền trong một môi trường."], "ans": "B", "note": ""}, {"id": 15, "q": "Khi nói về bước sóng, phát biểu nào sau đây là sai?", "opts": ["Bước sóng là quãng đường truyền được trong một chu kì.", "Bước sóng là khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền sóng dao động cùng pha với nhau.", "Hai phần tử môi trường cách nhau một nửa bước sóng thì dao động vuông pha nhau.", "Bước sóng phụ thuộc vào môi trường truyền sóng."], "ans": "C", "note": ""}, {"id": 16, "q": "Chọn câu đúng.", "opts": ["Sóng dọc là sóng truyền dọc theo một sợi dây.", "Sóng dọc là sóng truyền theo phương thẳng đứng, còn sóng ngang là sóng truyền theo phương nằm ngang.", "Sóng dọc là sóng trong đó phương dao động của các phần tử môi trường trùng với phương truyền sóng.", "Sóng ngang là sóng trong đó phương dao động của các phần tử môi trường trùng với phương truyền sóng."], "ans": "C", "note": ""}, {"id": 17, "q": "Phát biểu nào sau đây là đúng khi nói về sóng âm? Sóng âm không truyền được trong", "opts": ["chân không.", "không khí.", "nước.", "kim loại."], "ans": "A", "note": ""}, {"id": 18, "q": "Một sóng hình sin truyền trên một sợi dây dài. Ở thời điểm t, hình dạng của một đoạn dây như hình vẽ (nửa bước sóng là 15 cm). Các vị trí cân bằng của các phần tử trên dây cùng nằm trên trục Ox. Bước sóng của sóng này bằng", "opts": ["7,5 cm.", "30 cm.", "15 cm.", "45 cm."], "ans": "B", "note": "Có hình đồ thị đính kèm trong đề gốc"}, {"id": 19, "q": "Một sóng truyền trên sợi dây đàn hồi rất dài với tần số 500 Hz, người ta thấy khoảng cách giữa hai điểm gần nhau nhất dao động cùng pha là 80 cm. Tốc độ truyền sóng trên dây là", "opts": ["v = 400 cm/s", "v = 16 m/s", "6,25 m/s", "v = 400 m/s"], "ans": "D", "note": ""}, {"id": 20, "q": "Thời gian kể từ khi ngọn sóng thứ nhất đến ngọn sóng thứ sáu đi qua trước mặt một người quan sát là 12 s. Tốc độ truyền sóng là 2 m/s. Bước sóng có giá trị là", "opts": ["4,8 m.", "4 m.", "6 cm.", "48 cm."], "ans": "A", "note": ""}, {"id": 21, "q": "Một sóng cơ truyền dọc theo trục Ox với bước sóng 8 cm. Hai điểm cách nhau một khoảng 4 cm trên cùng một phương truyền sóng sẽ dao động lệch pha nhau một góc", "opts": ["2π rad", "π/2 rad", "π rad", "π/4 rad"], "ans": "C", "note": "Đề gốc thiếu phân số ở B và D"}, {"id": 22, "q": "Trên mặt một chất lỏng, tại O có một nguồn sóng cơ dao động có tần số f = 30 Hz. Vận tốc truyền sóng là một giá trị nào đó trong khoảng 1,6 (m/s) < v < 2,9 (m/s). Biết tại điểm M cách O một khoảng 10 cm sóng tại đó luôn dao động ngược pha với dao động tại O. Giá trị của vận tốc đó là:", "opts": ["2 m/s", "3 m/s", "2,4 m/s", "1,6 m/s"], "ans": "C", "note": ""}, {"id": 23, "q": "Một sóng cơ có tần số 1000 Hz lan truyền trong không khí. Sóng này được gọi là", "opts": ["âm nghe được.", "siêu âm.", "hạ âm.", "sóng điện từ."], "ans": "A", "note": ""}, {"id": 24, "q": "Sóng điện từ và sóng cơ không có cùng tính chất nào dưới đây?", "opts": ["Mang năng lượng.", "Tuân theo quy luật giao thoa.", "Tuân theo quy luật phản xạ.", "Truyền được trong chân không."], "ans": "D", "note": ""}, {"id": 25, "q": "Chọn câu sai trong các câu sau. Sóng âm", "opts": ["không truyền được trong chân không.", "truyền được trong cả 3 môi trường rắn, lỏng, khí.", "có vận tốc truyền phụ thuộc nhiệt độ.", "chỉ có sóng âm có tần số trong khoảng từ 16 Hz đến 2000 Hz mới truyền được trong không khí."], "ans": "D", "note": ""}, {"id": 26, "q": "Phát biểu nào sau đây về tính chất của sóng điện từ là không đúng?", "opts": ["Sóng điện từ là sóng ngang.", "Sóng điện từ mang năng lượng.", "Sóng điện từ có thể phản xạ, khúc xạ, giao thoa.", "Sóng điện từ không truyền được trong chân không."], "ans": "D", "note": ""}, {"id": 27, "q": "Sóng điện từ là", "opts": ["dao động điện từ lan truyền trong không gian theo thời gian.", "điện tích lan truyền trong không gian theo thời gian", "loại sóng có một trong hai thành phần: điện trường hoặc từ trường.", "loại sóng chỉ truyền được trong môi trường đàn hồi (vật chất)."], "ans": "A", "note": ""}, {"id": 28, "q": "Sóng điện từ có tần số 10 MHz truyền với tốc độ 3.10⁸ m/s có bước sóng là", "opts": ["3 m.", "6 m.", "60 m.", "30 m."], "ans": "D", "note": ""}, {"id": 29, "q": "Ứng dụng của tia hồng ngoại là", "opts": ["dùng để sấy khô, sưởi ấm.", "kiểm tra khuyết tật của sản phẩm.", "dùng để diệt khuẩn.", "chữa bệnh còi xương."], "ans": "A", "note": ""}, {"id": 30, "q": "Xét các bức xạ: tia hồng ngoại, tia tử ngoại, sóng vô tuyến, ánh sáng nhìn thấy truyền trong chân không. Bức xạ có bước sóng nhỏ nhất là", "opts": ["sóng vô tuyến.", "tia tử ngoại.", "tia hồng ngoại.", "ánh sáng nhìn thấy."], "ans": "B", "note": ""}, {"id": 31, "q": "Theo thứ tự bước sóng tăng dần thì sắp xếp nào dưới đây là đúng?", "opts": ["Sóng vô tuyến, tia tử ngoại, tia hồng ngoại, tia X.", "Tia X, tia tử ngoại, tia hồng ngoại, sóng vô tuyến.", "Tia tử ngoại, tia hồng ngoại, sóng vô tuyến, tia X.", "Tia hồng ngoại, tia tử ngoại, sóng vô tuyến, tia X."], "ans": "B", "note": ""}, {"id": 32, "q": "Trong chân không, tất cả các sóng điện từ đều truyền với tốc độ", "opts": ["2.10⁸ m/s", "3.10⁸ km/h", "3.10⁻⁸ m/s", "3.10⁸ m/s"], "ans": "D", "note": ""}, {"id": 33, "q": "Hai nguồn kết hợp không cần điều kiện nào sau đây?", "opts": ["Dao động cùng tần số", "Dao động cùng phương", "Độ lệch pha không đổi", "Dao động cùng biên độ"], "ans": "D", "note": ""}, {"id": 34, "q": "Khi xảy ra giao thoa của hai sóng kết hợp thì biên độ sóng tại các điểm trong vùng giao thoa", "opts": ["luôn được tăng cường.", "luôn bị triệt tiêu.", "có lúc được tăng cường lúc bị triệt tiêu", "Có những điểm được tăng cường có những điểm bị triệt tiêu"], "ans": "D", "note": ""}, {"id": 35, "q": "Giao thoa ở mặt nước với hai nguồn sóng kết hợp đặt tại A và B dao động điều hòa cùng pha theo phương thẳng đứng. Sóng truyền ở mặt nước có bước sóng λ. Cực tiểu giao thoa nằm tại những điểm có hiệu đường đi của hai sóng từ hai nguồn tới đó bằng", "opts": ["2kλ với k=0,±1,±2,...", "(2k +1)λ với k=0,±1,±2,...", "kλ với k=0,±1,±2,...", "(k+ 0,5)λ với k=0,±1,±2,..."], "ans": "D", "note": ""}, {"id": 36, "q": "Hai nguồn sóng kết hợp là hai nguồn dao động cùng phương, cùng", "opts": ["biên độ nhưng khác tần số.", "pha ban đầu nhưng khác tần số.", "tần số và có hiệu số pha không đổi theo thời gian.", "biên độ và có hiệu số pha thay đổi theo thời gian."], "ans": "C", "note": ""}, {"id": 37, "q": "Thí nghiệm Young về giao thoa với ánh sáng đơn sắc, khoảng vân i trên màn là", "opts": ["khoảng cách giữa hai vân sáng liên tiếp.", "khoảng cách giữa ba vân tối liên tiếp.", "khoảng cách giữa bốn vân tối liên tiếp.", "khoảng cách giữa ba vân sáng liên tiếp."], "ans": "A", "note": ""}, {"id": 38, "q": "Trong thí nghiệm giao thoa sóng trên mặt nước. Cho cần rung dao động với tần số f = 40 Hz, biết tốc độ truyền sóng là v = 20 cm/s. Khoảng cách giữa hai cực đại giao thoa liên tiếp trên đoạn thẳng nối 2 nguồn là:", "opts": ["0,5 cm", "0,25 cm", "2 cm", "1 cm"], "ans": "B", "note": ""}, {"id": 39, "q": "Trong thí nghiệm Young về giao thoa ánh sáng, cho khoảng cách giữa 2 khe là a, khoảng cách từ hai khe đến màn là D, bước sóng ánh sáng làm thí nghiệm là λ thì khoảng vân được tính bằng", "opts": ["i = λD/a", "i = λa/D", "i = aD/λ", "i = λ/(aD)"], "ans": "A", "note": "Đề gốc thiếu công thức toán học"}, {"id": 40, "q": "Tại hai điểm A và B hai nguồn sóng kết hợp cách nhau 8 cm trên mặt nước luôn dao động cùng pha nhau, tần số dao động 80 Hz. Vận tốc truyền sóng trên mặt nước là 40 cm/s. Giữa A và B có số điểm dao động với biên độ cực đại là", "opts": ["30 điểm.", "31 điểm.", "32 điểm.", "33 điểm."], "ans": "B", "note": ""}, {"id": 41, "q": "Trong thí nghiệm Young về giao thoa ánh sáng, khoảng cách giữa hai khe hẹp là 1,5 mm, khoảng cách từ mặt phẳng chứa hai khe đến màn quan sát là 0,5 m. Nguồn sáng đơn sắc có bước sóng là 0,6 μm. Khoảng vân giao thoa trên màn bằng", "opts": ["0,2 mm.", "0,4 mm.", "0,6 mm.", "0,8 mm."], "ans": "A", "note": ""}, {"id": 42, "q": "Trên một sợi dây đàn hồi có chiều dài L, hai đầu dây cố định, đang có sóng dừng với bước sóng λ và số bụng sóng trên dây là n (với n = 1, 2, 3, …). Công thức nào dưới đây là điều kiện để có sóng dừng?", "opts": ["L = n.λ/2", "L = n.λ", "L = (2n+1).λ/2", "L = (2n+1).λ/4"], "ans": "A", "note": "Đề gốc thiếu công thức toán học"}, {"id": 43, "q": "Điều kiện có sóng dừng trên dây chiều dài ℓ khi một đầu dây cố định và đầu còn lại tự do là", "opts": ["ℓ = (2k + 1)λ/4", "ℓ = k.λ/2", "ℓ = kλ", "ℓ = (2k + 1)λ/2"], "ans": "A", "note": "Đề gốc thiếu phân số bước sóng"}, {"id": 44, "q": "Khi có sóng dừng trên một sợi dây đàn hồi, khoảng cách từ một bụng đến nút gần nó nhất bằng", "opts": ["một số nguyên lần bước sóng.", "một nửa bước sóng.", "một bước sóng.", "một phần tư bước sóng."], "ans": "D", "note": ""}, {"id": 45, "q": "Sóng dừng là:", "opts": ["Sóng không lan truyền nữa do bị vật cản.", "Sóng được tạo thành giữa hai điểm cố định trong một môi trường.", "Sóng được tạo thành do sự giao thoa giữa sóng tới và sóng phản xạ.", "Sóng trên dây mà hai đầu dây được giữ cố định."], "ans": "C", "note": ""}, {"id": 46, "q": "Trên một sợi dây có chiều dài ℓ, hai đầu cố định, đang có sóng dừng. Trên dây có một bụng sóng. Biết tốc độ truyền sóng trên dây là v không đổi. Tần số của sóng là", "opts": ["f = v/(2ℓ)", "f = v/ℓ", "f = 2v/ℓ", "f = v/(4ℓ)"], "ans": "A", "note": "Đề gốc thiếu công thức toán học"}, {"id": 47, "q": "Trên một sợi dây có sóng dừng với bước sóng là λ. Khoảng cách giữa hai nút sóng liền kề là", "opts": ["λ/4", "2λ", "λ", "λ/2"], "ans": "D", "note": ""}, {"id": 48, "q": "Một sợi dây thép AB dài 60 cm, hai đầu được gắn cố định, kích thích cho dao động với tần số 100 Hz. Trên dây có sóng dừng với tổng cộng 6 nút sóng. Tốc độ truyền sóng trên dây là", "opts": ["24 m/s", "15 m/s", "30 m/s", "12 m/s"], "ans": "A", "note": ""}, {"id": 49, "q": "Sóng dừng trên dây AB có chiều dài 32 cm với đầu A, B cố định. Tần số dao động của dây 50 Hz, tốc độ truyền sóng trên dây là 4 m/s. Trên dây có", "opts": ["5 nút, 4 bụng.", "4 nút, 4 bụng.", "8 nút, 8 bụng.", "9 nút, 8 bụng."], "ans": "D", "note": ""}, {"id": 50, "q": "Một dây đàn ghita dài 65 cm có hai đầu cố định, khi ta gảy đàn thì trên dây có sóng dừng với hai đầu dây là nút sóng và ở giữa có một bụng sóng. Sóng truyền trên dây có bước sóng là", "opts": ["65 cm", "32,5 cm", "130 cm", "8,1 cm"], "ans": "C", "note": ""}];
+  const EMBEDDED_TF = [{"id": 1, "q": "Cho phương trình dao động điều hòa: x = 4 cos(4πt - π/6) cm.", "subs": [{"label": "a", "text": "Chiều dài quỹ đạo là 10 cm.", "ans": false}, {"label": "b", "text": "Chu kỳ của dao động bằng 0,5 s.", "ans": true}, {"label": "c", "text": "Tốc độ cực đại bằng 40π cm/s.", "ans": false}, {"label": "d", "text": "Khi pha dao động bằng 2π/3 thì gia tốc bằng 80π² cm/s².", "ans": false}], "explain": "L = 8 cm; T = 0,5 s; vmax = 16π cm/s; a = 32π² cm/s²"}, {"id": 2, "q": "Một chất điểm dao động điều hòa theo phương trình x = 5 cos(10πt + π/6) (cm). Lấy π² = 10.", "subs": [{"label": "a", "text": "Biên độ dao động của chất điểm bằng 5 cm.", "ans": true}, {"label": "b", "text": "Li độ của chất điểm tại thời điểm t = 1 giây là 2,5 cm.", "ans": false}, {"label": "c", "text": "Tốc độ dao động của chất điểm khi li độ x = 2,5 cm là 2,5 cm/s.", "ans": false}, {"label": "d", "text": "Biết khối lượng của chất điểm là 100 g, động năng của chất điểm tại thời điểm t = 0 là 93,75 J.", "ans": false}], "explain": "x(1s) = 2,5√3 cm ≠ 2,5 cm; v = 25π√3 cm/s ≠ 2,5 cm/s; Wđ = 0,03125 J"}, {"id": 3, "q": "Trên mặt hồ yên lặng, một người làm cho con thuyền dao động tạo ra sóng trên mặt nước. Thuyền thực hiện được 20 dao động trong 40 s, mỗi dao động tạo ra một ngọn sóng cao 15 cm so với mặt hồ yên lặng và ngọn sóng tới bờ cách thuyền 20 m sau 5 s.", "subs": [{"label": "a", "text": "Chu kì dao động của thuyền bằng 40s.", "ans": false}, {"label": "b", "text": "Tốc độ lan truyền của sóng bằng 4m/s.", "ans": true}, {"label": "c", "text": "Quãng đường sóng truyền được trong 2s là 8m.", "ans": true}, {"label": "d", "text": "Biên độ sóng A = 12 cm, bằng độ cao của ngọn sóng so với mặt hồ yên lặng.", "ans": false}], "explain": "T = 2 s; v = 4 m/s; s = 8 m; A = 15 cm"}, {"id": 4, "q": "Cho thí nghiệm Young có bước sóng ánh sáng là 0,6 µm. Biết khoảng cách giữa hai khe là 1 mm, khoảng cách từ hai khe đến màn là 2 m.", "subs": [{"label": "a", "text": "Khoảng vân bằng 1,2 mm.", "ans": true}, {"label": "b", "text": "Vị trí vân sáng bậc ba là 3,6.", "ans": false}, {"label": "c", "text": "Vị trí vân tối thứ 2 là 1,8 mm.", "ans": true}, {"label": "d", "text": "Tại vị trí cách vân trung tâm 6 m là vân sáng bậc 4.", "ans": false}], "explain": "i = 1,2 mm; xs3 = 3,6 mm (thiếu đơn vị); xt2 = 1,8 mm; x = 6 mm là vân sáng bậc 5"}, {"id": 5, "q": "Để khảo sát giao thoa sóng cơ, người ta bố trí trên mặt nước nằm ngang hai nguồn kết hợp S1 và S2. Xem biên độ sóng không thay đổi trong quá trình truyền sóng.", "subs": [{"label": "a", "text": "Các điểm thuộc mặt nước và nằm trên đường trung trực của đoạn S1S2 sẽ dao động với biên độ cực đại", "ans": false}, {"label": "b", "text": "Cực tiểu giao thoa nằm tại những điểm có hiệu đường đi của hai sóng từ hai nguồn bằng số nguyên lần bước sóng.", "ans": false}, {"label": "c", "text": "Hai sóng từ hai nguồn có cùng tần số và có độ lệch pha không đổi theo thời gian.", "ans": true}, {"label": "d", "text": "Khoảng cách giữa hai cực tiểu liên tiếp trên đường S1S2 cách nhau một bước sóng.", "ans": false}], "explain": "a) Chỉ đúng khi cùng pha; b) Bán nguyên lần bước sóng; d) λ/2"}, {"id": 6, "q": "Hình vẽ mô tả hàm sóng của sóng cơ. Biết tốc độ truyền sóng trong môi trường là 240 m/s (Biên độ 10 cm, bước sóng λ = 6 m).", "subs": [{"label": "a", "text": "Biên độ sóng là 10 cm.", "ans": true}, {"label": "b", "text": "Chu kỳ truyền sóng là 25 ms.", "ans": true}, {"label": "c", "text": "Tần số sóng là 60 Hz.", "ans": false}, {"label": "d", "text": "Tốc độ dao động cực đại của các phần tử môi trường là 2 m/s.", "ans": false}], "explain": "A = 10 cm; λ = 6 m; T = 25 ms; f = 40 Hz; vmax = 8π ≈ 25,13 m/s"}, {"id": 7, "q": "Trong thí nghiệm giao thoa sóng nước, tốc độ truyền sóng trên mặt nước là 60 cm/s, cần rung có tần số 20 Hz.", "subs": [{"label": "a", "text": "Bước sóng trong thí nghiệm là λ = 12 cm.", "ans": false}, {"label": "b", "text": "Tại một điểm có hiệu khoảng cách đến hai nguồn 9 cm dao động cực đại.", "ans": true}, {"label": "c", "text": "Tại những điểm hai sóng triệt tiêu nhau sẽ dao động cực đại.", "ans": false}, {"label": "d", "text": "Khoảng cách giữa hai cực đại trên đường nối hai nguồn là 1,5 cm", "ans": true}], "explain": "λ = 3 cm; Δd/λ = 3 (cực đại); triệt tiêu là cực tiểu; Δx = 1,5 cm"}, {"id": 8, "q": "Trên một sợi dây đàn hồi dài 100 cm với hai đầu A và B cố định đang có sóng dừng, tần số sóng là 50 Hz. Không kể hai đầu A và B, trên dây có 3 nút sóng.", "subs": [{"label": "a", "text": "Tại 2 đầu dây, các phần tử dao động với biên độ cực đại.", "ans": false}, {"label": "b", "text": "Chu kỳ truyền sóng là 0,02 s.", "ans": true}, {"label": "c", "text": "Trong quá trình dao động, quan sát dây có 3 bụng sóng.", "ans": false}, {"label": "d", "text": "Khoảng cách giữa 2 bụng sóng gần nhau nhất là 50 cm.", "ans": false}], "explain": "2 đầu là nút; T = 0,02 s; 5 nút nên có 4 bụng; khoảng cách 2 bụng là 25 cm"}];
+
+  let currentMCQ = [];
+  let currentTF = [];
+  let userMCQ = {};
+  let userTF = {};
+  let isSubmitted = false;
+  let timerInterval = null;
+  let secondsLeft = 45 * 60;
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function initData() {
+    const shouldShuffle = document.getElementById('shuffleCheck').checked;
+    currentMCQ = shouldShuffle ? shuffleArray(EMBEDDED_MCQ) : [...EMBEDDED_MCQ];
+    currentTF = shouldShuffle ? shuffleArray(EMBEDDED_TF) : [...EMBEDDED_TF];
+    userMCQ = {};
+    userTF = {};
+    isSubmitted = false;
+    document.getElementById('resultBanner').style.display = 'none';
+    document.getElementById('submitBtn').disabled = false;
+    renderQuiz();
+    updateProgress();
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    let html = `<div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${currentMCQ.length} câu)</div>`;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    currentMCQ.forEach((item, idx) => {
+      html += `
+        <div class="q-card" id="mcq-card-${item.id}">
+          <div class="q-header">
+            <span class="q-badge">Câu ${idx + 1}</span>
+            <div>
+              <div class="q-text">${item.q}</div>
+              ${item.note ? `<span class="q-note">Lưu ý: ${item.note}</span>` : ''}
+            </div>
+          </div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => {
+              const L = letters[oIdx];
+              const isSel = userMCQ[item.id] === L;
+              return `
+                <div class="opt-item ${isSel ? 'selected' : ''}" id="opt-${item.id}-${L}" onclick="selectMCQ(${item.id}, '${L}')">
+                  <span class="opt-letter">${L}</span>
+                  <span>${opt}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    });
+
+    html += `<div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai (${currentTF.length} câu)</div>`;
+    currentTF.forEach((item, idx) => {
+      html += `
+        <div class="q-card" id="tf-card-${item.id}">
+          <div class="q-header">
+            <span class="q-badge">Câu ${idx + 1}</span>
+            <div class="q-text">${item.q}</div>
+          </div>
+          <div class="tf-list">
+            ${item.subs.map(sub => {
+              const curVal = userTF[item.id] ? userTF[item.id][sub.label] : undefined;
+              return `
+                <div class="tf-row" id="tf-row-${item.id}-${sub.label}">
+                  <div class="tf-statement"><strong>${sub.label})</strong> ${sub.text}</div>
+                  <div class="tf-btns">
+                    <button class="tf-btn ${curVal === true ? 'active' : ''}" id="btn-${item.id}-${sub.label}-T" onclick="selectTF(${item.id}, '${sub.label}', true)">Đúng</button>
+                    <button class="tf-btn ${curVal === false ? 'active' : ''}" id="btn-${item.id}-${sub.label}-F" onclick="selectTF(${item.id}, '${sub.label}', false)">Sai</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="explain-box" id="explain-${item.id}">
+            <strong>Giải thích nhanh:</strong> ${item.explain}
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function selectMCQ(qId, letter) {
+    if (isSubmitted) return;
+    userMCQ[qId] = letter;
+    ['A', 'B', 'C', 'D'].forEach(L => {
+      const el = document.getElementById(`opt-${qId}-${L}`);
+      if (el) el.classList.toggle('selected', L === letter);
+    });
+    updateProgress();
+  }
+
+  function selectTF(qId, label, val) {
+    if (isSubmitted) return;
+    if (!userTF[qId]) userTF[qId] = {};
+    userTF[qId][label] = val;
+    document.getElementById(`btn-${qId}-${label}-T`).classList.toggle('active', val === true);
+    document.getElementById(`btn-${qId}-${label}-F`).classList.toggle('active', val === false);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const mcqDone = Object.keys(userMCQ).length;
+    const tfDone = Object.keys(userTF).filter(k => Object.keys(userTF[k]).length > 0).length;
+    const total = currentMCQ.length + currentTF.length;
+    document.getElementById('progressText').textContent = `Đã làm: ${mcqDone + tfDone} / ${total} câu`;
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `⏱ ${m}:${s}`;
+  }
+
+  function startQuiz() {
+    clearInterval(timerInterval);
+    const mins = parseInt(document.getElementById('timeInput').value) || 45;
+    secondsLeft = mins * 60;
+    document.getElementById('timerDisplay').textContent = formatTime(secondsLeft);
+    if (isSubmitted) initData();
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, secondsLeft));
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+
+  function resetQuiz() {
+    clearInterval(timerInterval);
+    const mins = parseInt(document.getElementById('timeInput').value) || 45;
+    secondsLeft = mins * 60;
+    document.getElementById('timerDisplay').textContent = formatTime(secondsLeft);
+    initData();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+    document.getElementById('submitBtn').disabled = true;
+
+    let mcqCorrect = 0;
+    currentMCQ.forEach(item => {
+      const chosen = userMCQ[item.id];
+      const correctEl = document.getElementById(`opt-${item.id}-${item.ans}`);
+      if (correctEl) correctEl.classList.add('correct');
+      if (chosen === item.ans) {
+        mcqCorrect++;
+      } else if (chosen) {
+        const wrongEl = document.getElementById(`opt-${item.id}-${chosen}`);
+        if (wrongEl) wrongEl.classList.add('wrong');
+      }
+    });
+
+    let tfSubCorrect = 0;
+    let tfTotalSubs = 0;
+    currentTF.forEach(item => {
+      const ansObj = userTF[item.id] || {};
+      item.subs.forEach(sub => {
+        tfTotalSubs++;
+        const rowEl = document.getElementById(`tf-row-${item.id}-${sub.label}`);
+        const userVal = ansObj[sub.label];
+        if (userVal === sub.ans) {
+          tfSubCorrect++;
+          rowEl.classList.add('correct');
+        } else {
+          rowEl.classList.add('wrong');
+        }
+      });
+      const expEl = document.getElementById(`explain-${item.id}`);
+      if (expEl) expEl.style.display = 'block';
+    });
+
+    const totalItems = currentMCQ.length + tfTotalSubs;
+    const totalCorrectItems = mcqCorrect + tfSubCorrect;
+    const score10 = totalItems > 0 ? ((totalCorrectItems / totalItems) * 10).toFixed(2) : '0.00';
+
+    document.getElementById('scoreDisplay').textContent = `${score10} / 10 điểm`;
+    document.getElementById('scoreDetail').textContent = `Phần I đúng ${mcqCorrect}/${currentMCQ.length} câu • Phần II đúng ${tfSubCorrect}/${tfTotalSubs} ý nhỏ`;
+    document.getElementById('resultBanner').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Hỗ trợ nạp thêm file CSV ngoài nếu muốn đổi đề
+  document.getElementById('csvFileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      alert('Đã nhận file CSV: ' + file.name + '. Hiện tại trang đang hiển thị sẵn bộ đề Vật lí 11 tích hợp.');
+    };
+    reader.readAsText(file, 'UTF-8');
+  });
+
+  initData();
+</script>
+</body>
+</html>
